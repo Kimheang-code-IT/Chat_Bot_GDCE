@@ -1,0 +1,53 @@
+const en = {
+  accepted: 'This field must be accepted.',
+  after: 'This field must be after :after.',
+  after_or_equal: 'This field must be equal or after :after_or_equal.',
+  alpha: 'This field field must contain only alphabetic characters.',
+  alpha_dash:
+    'This field field may only contain alpha-numeric characters, as well as dashes and underscores.',
+  alpha_num: 'This field must be alphanumeric.',
+  before: 'This field must be before :before.',
+  before_or_equal: 'This field must be equal or before :before_or_equal.',
+  between: {
+    numeric: 'This field must be between :min and :max.',
+    string: 'This field must be between :min and :max characters.',
+  },
+  confirmed: 'This field confirmation does not match.',
+  email: 'This field format is invalid.',
+  date: 'This field is not a valid date format.',
+  def: 'This field has errors.',
+  digits: 'This field must be :digits digits.',
+  digits_between: 'This field field must be between :min and :max digits.',
+  different: 'This field and :different must be different.',
+  in: 'This field is invalid.',
+  integer: 'This field must be an integer.',
+  hex: 'This field field should have hexadecimal format',
+  min: {
+    numeric: 'This field must be at least :min.',
+    string: 'This field must be at least :min characters.',
+  },
+  max: {
+    numeric: 'This field may not be greater than :max.',
+    string: 'This field may not be greater than :max characters.',
+  },
+  not_in: 'This field is invalid.',
+  numeric: 'This field must be a number.',
+  present: 'This field must be present (but can be empty).',
+  required: 'This field is required.',
+  required_if: 'This field field is required when :other is :value.',
+  required_unless: 'This field is required when :other is not :value.',
+  required_with: 'This field field is required when :field is not empty.',
+  required_with_all: 'This field is required when :fields are not empty.',
+  required_without: 'This field is required when :field is empty.',
+  required_without_all: 'This field is required when :fields are empty.',
+  same: 'This field and :same fields must match.',
+  size: {
+    numeric: 'This field must be :size.',
+    string: 'This field must be :size characters.',
+  },
+  string: 'This field must be a string.',
+  url: 'This field format is invalid.',
+  regex: 'This field format is invalid.',
+}
+
+export default en
