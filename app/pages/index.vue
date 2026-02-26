@@ -14,9 +14,24 @@ const { fetchAgentResponse } = useAgentApi()
 
 const messagesEndRef = ref<HTMLDivElement | null>(null)
 
-// Sync current session from route
+// Sync current session from route; preserve restored session when route has no ?session (reload)
 const sessionId = computed(() => (route.query.session as string) || null)
-watch(sessionId, (id) => sessionStore.setCurrentSession(id), { immediate: true })
+watch(
+  sessionId,
+  (id) => {
+    if (id) {
+      sessionStore.setCurrentSession(id)
+    } else {
+      // Route has no session: keep restored current session and sync URL, or clear if no sessions
+      if (sessionStore.sessions.length && sessionStore.currentSessionId) {
+        navigateTo({ path: route.path, query: { ...route.query, session: sessionStore.currentSessionId } })
+      } else {
+        sessionStore.setCurrentSession(null)
+      }
+    }
+  },
+  { immediate: true },
+)
 
 // Local messages ref, synced from store when session changes; persisted back on change
 const messages = ref<ChatMessageInSession[]>([])
