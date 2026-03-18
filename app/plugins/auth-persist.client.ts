@@ -2,7 +2,7 @@
  * Hydrate auth store from localStorage so reload keeps the user logged in.
  * Must run early (client-only) so route middleware sees restored state.
  */
-const AUTH_STORAGE_KEY = 'gdce-auth-user'
+import { AUTH_STORAGE_KEY } from '../stores/auth'
 
 export default defineNuxtPlugin(() => {
   const authStore = useAuthStore()

@@ -14,8 +14,10 @@ import I18n from './i18n'
 import { Manager } from './rule'
 import { flattenObject, formatter, hasOwnProperty } from './utils'
 
-// export { Errors, ValidatorOptions, LangTypes, RuleType }
-
+/**
+ * Rule-based validator (rules, i18n, async). Import from ~/utils/validator/main if needed.
+ * For form error bags used by BaseService, see utils/core/Validator.
+ */
 export default class Validator {
   readonly messages: Messages
   readonly errors: Errors

@@ -19,7 +19,7 @@ function onPersonalization() {
 }
 
 function onSettings() {
-  router.push('/settings')
+  // TODO: navigate to settings
 }
 
 function onHelp() {

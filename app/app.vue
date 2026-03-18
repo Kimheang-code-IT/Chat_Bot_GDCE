@@ -3,13 +3,12 @@
   See app/STYLES.md for guidelines.
 -->
 <script setup lang="ts">
-import logoImage from '~/assets/image/logo.png'
-
+// Favicon from public folder (add public/image/logo.png if needed)
 const SITE_TITLE = 'អគ្គនាយកដ្ឋានគយនិងរដ្ឋាករកម្ពុជា'
 
 useHead({
   title: SITE_TITLE,
-  link: [{ rel: 'icon', type: 'image/png', href: logoImage }],
+  link: [{ rel: 'icon', type: 'image/png', href: '/image/logo.png' }],
 })
 </script>
 

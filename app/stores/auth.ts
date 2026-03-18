@@ -3,7 +3,8 @@ export interface AuthUser {
   name?: string
 }
 
-const AUTH_STORAGE_KEY = 'gdce-auth-user'
+/** Single source for auth persistence key; used by store and auth-persist plugin. */
+export const AUTH_STORAGE_KEY = 'gdce-auth-user'
 
 function persistUser(user: AuthUser | null) {
   if (typeof localStorage === 'undefined') return

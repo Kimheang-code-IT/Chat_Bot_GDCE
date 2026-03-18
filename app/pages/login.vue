@@ -1,6 +1,9 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'login' })
 
+import AppDailogterm from '~/components/auto/App/dailogterm.vue'
+
+// Logo from public folder: add your logo at public/image/logo.png
 import logoImage from '../assets/image/logo.png'
 
 const router = useRouter()
@@ -51,32 +54,13 @@ onMounted(() => {
             អគ្គនាយកដ្ឋានគយនិងរដ្ឋាករកម្ពុជា
           </h1>
           <v-form @submit.prevent="submit" class="flex flex-col gap-4">
-            <v-text-field
-              v-model="email"
-              type="email"
-              label="Email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              variant="outlined"
-              density="comfortable"
-              hide-details="auto"
-              color="primary"
-              class="rounded-xl"
-            />
-            <v-text-field
-              v-model="password"
-              :type="showPassword ? 'text' : 'password'"
-              label="Password"
-              placeholder="••••••••"
-              autocomplete="current-password"
-              variant="outlined"
-              density="comfortable"
-              hide-details="auto"
-              color="primary"
-              class="rounded-xl"
+            <v-text-field v-model="email" type="email" label="Email" placeholder="you@example.com" autocomplete="email"
+              variant="outlined" density="comfortable" hide-details="auto" color="primary" class="rounded-xl" />
+            <v-text-field v-model="password" :type="showPassword ? 'text' : 'password'" label="Password"
+              placeholder="••••••••" autocomplete="current-password" variant="outlined" density="comfortable"
+              hide-details="auto" color="primary" class="rounded-xl"
               :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
-              @click:append-inner="showPassword = !showPassword"
-            />
+              @click:append-inner="showPassword = !showPassword" />
             <v-checkbox v-model="agreeTerms" hide-details density="compact" color="primary" class="shrink-0">
               <template #label>
                 <span class="font-Siemreap text-[14px] font-bold text-slate-700">
@@ -100,6 +84,6 @@ onMounted(() => {
     <p class="mt-4 px-2 text-center text-sm! font-normal text-white sm:mt-6 sm:text-[16px]!">
       © General Department of Customs and Excise of Cambodia
     </p>
-    <AppDailogTerm v-model="termsDialogOpen" />
+    <AppDailogterm v-model="termsDialogOpen" />
   </div>
 </template>

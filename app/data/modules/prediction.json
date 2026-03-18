@@ -1,0 +1,32 @@
+{
+  "requestId": "mock-prediction-001",
+  "mode": "sync",
+  "status": "success",
+  "tools": [
+    {
+      "toolName": "HS Prediction",
+      "type": "prediction",
+      "mode": "sync",
+      "status": "success",
+      "data": {
+        "hsCode": "8471.30",
+        "confidence": 0.94,
+        "predictedVolume": 124500,
+        "year": 2026
+      }
+    },
+    {
+      "toolName": "Chat",
+      "type": "chat",
+      "mode": "stream",
+      "status": "success",
+      "streamChunks": [
+        { "chunk": "Based on your product description, ", "done": false },
+        { "chunk": "the predicted HS Code is **8471.30** (Portable automatic data processing machines). ", "done": false },
+        { "chunk": "The model is 94% confident based on similar import records from 2024–2025.", "done": true }
+      ]
+    }
+  ],
+  "timestamp": "2026-03-04T10:34:00Z",
+  "error": null
+}

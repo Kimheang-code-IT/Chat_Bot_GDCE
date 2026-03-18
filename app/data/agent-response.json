@@ -28,7 +28,9 @@
       "type": "ocr",
       "mode": "sync",
       "status": "success",
-      "data": { "text": "Invoice 1234: 100 units" }
+      "data": {
+        "text": "Invoice No: INV-2026-001\nDate: 02-03-2026\nCustomer: John Doe\nItem: Laptop\nQty: 2\nPrice: 800 USD\nTotal: 1600 USD"
+      }
     },
     {
       "toolName": "HS Prediction",

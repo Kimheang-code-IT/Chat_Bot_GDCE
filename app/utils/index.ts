@@ -1,5 +1,6 @@
 /**
  * Single entry point for all app utilities.
+ * Implementations live in utils/lib/ (not auto-imported) to avoid duplicate export warnings.
  * Use: import { ... } from '~/utils' or from '@/utils'
  */
 
@@ -11,10 +12,10 @@ export {
   isActiveRoute,
   isFound,
   getPagination,
-} from './common'
+} from "./lib/common";
 
 // Date (date-fns helpers)
-export type { DateInput, FullDateInfo, WeekInfo } from './date'
+export type { DateInput, FullDateInfo, WeekInfo } from "./lib/date";
 export {
   getDate,
   getDateTime,
@@ -34,7 +35,7 @@ export {
   getWeeksInMonth,
   getFirstDateOfMonth,
   getLastDateOfMonth,
-} from './date'
+} from "./lib/date";
 
 // String
 export {
@@ -45,10 +46,10 @@ export {
   stringSplitSpcChar,
   findStringInArray,
   toUpper,
-} from './string'
+} from "./lib/string";
 
 // Objects (type guards, lodash-like)
-export type { ObjectLiteral } from './objects'
+export type { ObjectLiteral } from "./lib/objects";
 export {
   isArray,
   hasOwnProperty,
@@ -57,16 +58,22 @@ export {
   getValueByPath,
   isBool,
   isTrue,
-} from './objects'
+} from "./lib/objects";
+
+// Format (file size, etc.)
+export { formatFileSize } from "./lib/format";
+
+// Clipboard (client-only)
+export { copyTextToClipboard } from "./lib/clipboard";
 
 // Notify
-export { notifySuccess, notifyError } from './notify'
+export { notifySuccess, notifyError } from "./lib/notify";
 
 // Array
-export { getColumns } from './array'
+export { getColumns } from "./lib/array";
 
 // Promise
-export { sleep } from './promise'
+export { sleep } from "./lib/promise";
 
 // Router helpers (use inside setup)
 export {
@@ -75,32 +82,64 @@ export {
   getCurrentRoutePath,
   getCurrentRouteQuery,
   routerPush,
-} from './router'
+} from "./lib/router";
 
 // FormData
-export { objectToFormData, hasFilesDeep, hasFiles } from './formData'
+export { objectToFormData, hasFilesDeep, hasFiles } from "./lib/formData";
 
 // Color palette
-export { themeColors, tradeColors } from './color'
+export { themeColors, tradeColors } from "./lib/color";
 
 // Currency
-export { default as CurrencyTransformer } from './CurrencyTransformer'
+export { default as CurrencyTransformer } from "./lib/CurrencyTransformer";
 
-// Validator
-export { default as Validator } from './validator/main'
-export { default as ValidatorErrors } from './validator/errors'
-export type {
-  ValidatorOptions,
-  LangTypes,
-  RuleType,
-  VoidFunction,
-  SimpleObject,
-} from './validator/types'
-export { Rule, Manager } from './validator/rule'
+// ─── OOP Classes ─────────────────────────────────────────────────────────────
 
-// Constants
-export { dashboard, users, all } from './constants/menu'
-export { HTTP_STATUS_CODE } from './constants/enum'
+// Chat input logic (module list, file helpers, textarea resize, payload builder)
+export {
+  ChatInputController,
+  CHAT_MODULES,
+  ATTACH_MENU_ITEMS,
+  DEFAULT_MODULE,
+} from "./lib/chat";
+export type { ChatModule, AttachMenuItem, ChatSendPayload } from "./lib/chat";
+
+// Sidebar logic (session filter, share URL, mobile breakpoint)
+export { SidebarController } from "./lib/sidebar";
+export type { SessionGroup } from "./lib/sidebar";
+
+// User profile helpers (initials, display name, @handle)
+export { UserProfileHelper } from "./lib/user";
+export type { UserLike } from "./lib/user";
+
+// Validator (full rule-based lib) and constants: import from ~/utils/validator/* or ~/utils/constants/* if needed.
+// BaseService uses utils/core/Validator (form error bag), not validator/main.
 
 // HTTP/fetch client not re-exported here to avoid "already declared" with other libs.
 // Static data: use app/data/*.json (import directly). BaseService: import from '@/utils/http/fetchClient' or '@/utils/core/BaseService'.
+
+// ─── Layout ──────────────────────────────────────────────────────────────────
+
+// Layout types & helpers (max-width, dialog breakpoints)
+export {
+  maxWidthClass,
+  MAX_WIDTH_DEFAULT,
+  DIALOG_BREAKPOINT_PX,
+} from "./lib/layout";
+export type { MaxWidthKey } from "./lib/layout";
+
+// Agent response rendering helpers (joinChunks, getPrimarySource, getCopyableText, etc.)
+export { AgentResponseHelper } from "./lib/agent";
+export type { PrimarySource } from "./lib/agent";
+
+// ─── Per-Module Chat Architecture ─────────────────────────────────────────────
+
+// ModuleRegistry + all handler classes (one folder per module under utils/modules/)
+export { ModuleRegistry } from "./modules/index";
+export type { ChatModuleHandler, SendPayload } from "./modules/index";
+export { DefaultChatHandler } from "./modules/default/DefaultChatHandler";
+export { RagChatHandler } from "./modules/rag/RagChatHandler";
+export { OcrChatHandler } from "./modules/ocr/OcrChatHandler";
+export { PredictionChatHandler } from "./modules/prediction/PredictionChatHandler";
+export { WorkflowChatHandler } from "./modules/workflow/WorkflowChatHandler";
+export { ReportChatHandler } from "./modules/report/ReportChatHandler";

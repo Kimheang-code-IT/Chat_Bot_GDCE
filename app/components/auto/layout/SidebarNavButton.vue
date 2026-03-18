@@ -3,7 +3,6 @@ defineProps<{
   icon: string
   label: string
   collapsed?: boolean
-  /** When true, use white background (e.g. New chat) */
   primary?: boolean
   ariaLabel?: string
 }>()

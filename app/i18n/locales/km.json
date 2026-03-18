@@ -1,0 +1,13 @@
+{
+  "chat": {
+    "title": "How can I help you today?",
+    "subtitle": "Ask anything. Try an example below.",
+    "attachedFiles": "Attached files",
+    "placeholder": "Message AI Agent…",
+    "placeholderMobile": "Ask anything"
+  },
+  "agent": {
+    "demoTitle": "Agent response (static demo)",
+    "thinking": "Thinking…"
+  }
+}

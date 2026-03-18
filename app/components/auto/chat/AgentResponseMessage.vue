@@ -1,39 +1,80 @@
 <script setup lang="ts">
-import type { AgentResponse } from '~/types/agent'
-import AgentResponsePanel from '~/components/auto/chat/AgentResponsePanel.vue'
+import type { AgentResponse } from "~/types/agent";
+import { AgentResponseHelper } from "~/utils";
+import ResponseActionBar from "~/components/auto/chat/ResponseActionBar.vue";
 
 interface Props {
-  response: AgentResponse | null
-  loading?: boolean
-  moduleId?: string | null
+  response: AgentResponse | null;
+  loading?: boolean;
+  moduleId?: string | null;
+  suggestedResponse?: string;
 }
 
-withDefaults(defineProps<Props>(), { loading: false, moduleId: null })
-</script>
+const props = withDefaults(defineProps<Props>(), {
+  loading: false,
+  moduleId: null,
+  suggestedResponse: "",
+});
 
+
+</script>
 <template>
-  <div class="flex gap-2 w-full justify-start sm:gap-3">
-    <!-- Avatar -->
-    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-gray-600">
-      <v-icon icon="mdi-robot-outline" size="small" class="text-inherit" />
-    </div>
-    <!-- Content: loading state or actual response (ChatGPT-style bubble) -->
-    <div class="flex-1 min-w-0 max-w-[92%] sm:max-w-[80%] rounded-2xl rounded-bl-sm bg-white border border-gray-200/80 shadow-sm overflow-hidden">
-      <!-- Thinking UI: show before response is back -->
+  <div class="flex w-full justify-start min-w-0">
+    <div class="flex gap-2 sm:gap-3 w-full max-w-full min-w-0">
       <div
-        v-if="!response"
-        class="px-3 py-4 sm:px-4 sm:py-5 flex items-center gap-2.5 text-gray-500"
-        aria-live="polite"
+        class="flex flex-col gap-1.5 sm:gap-2 min-w-0 flex-1 overflow-hidden"
       >
-        <div class="flex gap-1.5" :class="{ 'opacity-100': loading, 'opacity-70': !loading }">
-          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 0ms" />
-          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 150ms" />
-          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 300ms" />
+        <div v-if="loading && !response" class="w-fit">
+          <v-card
+            variant="tonal"
+            color="emerald-darken-2"
+            class="px-4 py-3 rounded-2xl! rounded-tl-sm! animate-pulse"
+          >
+            <div class="flex items-center gap-2">
+              <v-icon
+                icon="mdi-robot-outline"
+                size="small"
+                class="text-emerald-600 animate-spin-slow"
+              />
+              <span class="text-sm font-medium bg-clip-text text-transparent"
+                >Thinking...</span
+              >
+            </div>
+          </v-card>
         </div>
-        <span class="text-sm">{{ loading ? ($t('agent.thinking') || 'Thinking…') : 'Preparing…' }}</span>
+
+        <template v-else>
+          <ChatAgentResponsePanel :response="response" :module-id="moduleId" />
+          <template v-if="response && !loading">
+            <p
+              v-if="suggestedResponse"
+              class="mt-2 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap"
+            >
+              {{ suggestedResponse }}
+            </p>
+
+            <div class="mt-1 flex items-center gap-1 sm:gap-2 flex-wrap">
+              <ResponseActionBar :copyText="AgentResponseHelper.getCopyableText(response, moduleId)" :disabled="loading" />
+            </div>
+          </template>
+        </template>
       </div>
-      <!-- AI response (only one mode / tool type) -->
-      <AgentResponsePanel v-else :response="response" :module-id="moduleId" />
     </div>
   </div>
 </template>
+
+<style scoped>
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>

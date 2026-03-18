@@ -1,0 +1,32 @@
+{
+  "requestId": "mock-ocr-001",
+  "mode": "sync",
+  "status": "success",
+  "tools": [
+    {
+      "toolName": "OCR",
+      "type": "ocr",
+      "mode": "sync",
+      "status": "success",
+      "data": {
+        "text": "COMMERCIAL INVOICE\n\nInvoice No : INV-2026-00847\nDate       : 01 March 2026\nExporter   : ACME Electronics Co., Ltd.\n             No. 88, Industrial Zone, Phnom Penh, Cambodia\nImporter   : GlobalTrade Pte Ltd.\n             Singapore 018989\n\nDescription                  HS Code    Qty   Unit Price   Total\n--------------------------------------------------------------\nLaptop Computer (14\")        8471.30     50    $ 850.00   $ 42,500.00\nCharging Adapter (45W)       8504.40    100    $  18.50   $  1,850.00\nHDMI Cable (2m)              8544.42    200    $   4.20   $    840.00\n--------------------------------------------------------------\nSubtotal                                                  $ 45,190.00\nFreight & Insurance                                       $  1,800.00\nGRAND TOTAL (CIF)                                         $ 46,990.00\n\nCountry of Origin: Cambodia\nIncoterms: CIF Singapore\nPayment Terms: 30 days net",
+        "language": "English",
+        "pages": 1,
+        "tableDetected": true
+      }
+    },
+    {
+      "toolName": "Chat",
+      "type": "chat",
+      "mode": "stream",
+      "status": "success",
+      "streamChunks": [
+        { "chunk": "I have extracted the text from your invoice. ", "done": false },
+        { "chunk": "The document contains 3 line items with a total CIF value of $46,990.00. ", "done": false },
+        { "chunk": "A table structure was detected — use the Table view for formatted output.", "done": true }
+      ]
+    }
+  ],
+  "timestamp": "2026-03-04T10:34:00Z",
+  "error": null
+}

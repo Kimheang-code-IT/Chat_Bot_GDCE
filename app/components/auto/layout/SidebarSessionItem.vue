@@ -47,7 +47,7 @@ const emit = defineEmits<{
       </button>
       <div
         v-if="menuOpen"
-        class="absolute right-0 top-full z-20 mt-0.5 min-w-[180px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+        class="absolute right-0 top-full z-20 mt-0.5 min-w-45 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
         @click.stop
       >
         <button

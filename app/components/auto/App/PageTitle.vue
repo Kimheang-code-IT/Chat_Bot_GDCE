@@ -17,7 +17,7 @@ defineProps<{
     >
       {{ title }}
     </h1>
-    <p v-if="subtitle" class="text-sm text-slate-500 base-font-sans text-xs sm:text-sm">
+    <p v-if="subtitle" class="text-sm text-slate-500 base-font-sans  sm:text-sm">
       {{ subtitle }}
     </p>
   </div>

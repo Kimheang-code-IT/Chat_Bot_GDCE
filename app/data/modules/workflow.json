@@ -1,0 +1,39 @@
+{
+  "requestId": "mock-workflow-001",
+  "mode": "sync",
+  "status": "success",
+  "tools": [
+    {
+      "toolName": "Workflow Planner",
+      "type": "workflow",
+      "mode": "sync",
+      "status": "success",
+      "data": {
+        "intent": "Process commercial invoice and classify goods for customs clearance",
+        "workflowSteps": [
+          "Extract document text via OCR from uploaded invoice PDF",
+          "Parse line items: description, quantity, unit price, and total",
+          "Predict HS Code for each product using AI classification model",
+          "Validate HS Codes against GDCE Tariff Schedule 2026",
+          "Calculate applicable duties and taxes (import duty + VAT)",
+          "Generate Customs Declaration form (CD) in structured format",
+          "Submit declaration to GDCE system for processing",
+          "Return clearance status and receipt number"
+        ]
+      }
+    },
+    {
+      "toolName": "Chat",
+      "type": "chat",
+      "mode": "stream",
+      "status": "success",
+      "streamChunks": [
+        { "chunk": "I've designed an 8-step workflow to process your invoice for customs clearance. ", "done": false },
+        { "chunk": "The workflow covers OCR extraction, HS classification, duty calculation, and declaration submission. ", "done": false },
+        { "chunk": "Would you like me to execute any of these steps automatically?", "done": true }
+      ]
+    }
+  ],
+  "timestamp": "2026-03-04T10:34:00Z",
+  "error": null
+}

@@ -3,21 +3,24 @@
  * Standard page wrapper: max-width container + padding.
  * Use for content pages (e.g. demo, settings) for consistent layout.
  */
+import { maxWidthClass, MAX_WIDTH_DEFAULT } from '~/utils'
+import type { MaxWidthKey } from '~/utils'
+
 const props = withDefaults(
   defineProps<{
     /** Tailwind max-width key (e.g. '4xl' → max-w-4xl) */
-    maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl' | '7xl'
+    maxWidth?: MaxWidthKey
     /** Extra class for the wrapper div */
     class?: string
   }>(),
-  { maxWidth: '4xl' },
+  { maxWidth: MAX_WIDTH_DEFAULT },
 )
 
-const maxWidthClass = computed(() => `max-w-${props.maxWidth}`)
+const widthClass = computed(() => maxWidthClass(props.maxWidth!))
 </script>
 
 <template>
-  <div :class="['mx-auto px-3 py-4 sm:px-4 sm:py-6 sm:gap-6 gap-4', maxWidthClass, props.class]">
+  <div :class="['mx-auto px-3 py-4 sm:px-4 sm:py-6 sm:gap-6 gap-4', widthClass, props.class]">
     <slot />
   </div>
 </template>

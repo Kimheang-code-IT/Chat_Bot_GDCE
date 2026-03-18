@@ -1,0 +1,33 @@
+{
+  "requestId": "mock-rag-001",
+  "mode": "stream",
+  "status": "success",
+  "tools": [
+    {
+      "toolName": "Chat",
+      "type": "chat",
+      "mode": "stream",
+      "status": "success",
+      "streamChunks": [
+        { "chunk": "Based on the retrieved documents, ", "done": false },
+        { "chunk": "HS Code 8471.30 covers portable digital automatic data processing machines. ", "done": false },
+        { "chunk": "This classification applies to laptops and notebooks weighing ≤ 10 kg including keyboard and display.", "done": true }
+      ]
+    },
+    {
+      "toolName": "Document Retriever",
+      "type": "tool",
+      "mode": "sync",
+      "status": "success",
+      "data": {
+        "sources": [
+          "WCO Harmonized System Notes — Chapter 84",
+          "GDCE Tariff Schedule 2026",
+          "Customs Classification Ruling #CR-2024-1183"
+        ]
+      }
+    }
+  ],
+  "timestamp": "2026-03-04T10:34:00Z",
+  "error": null
+}

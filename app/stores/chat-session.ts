@@ -1,12 +1,20 @@
 import type { AgentResponse } from '../types/agent'
 
+export interface ChatMessageAttachment {
+  type: 'image'
+  url: string
+}
+
 export interface ChatMessageInSession {
   id: string
   role: 'user' | 'assistant'
   message?: string
+  attachments?: ChatMessageAttachment[]
   isAgentResponse?: boolean
   response?: AgentResponse | null
   moduleId?: string | null
+  /** Optional suggested follow-up line shown below the response (e.g. from AI). */
+  suggestedResponse?: string
 }
 
 export interface ChatSession {

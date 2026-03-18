@@ -1,140 +1,137 @@
-import { cloneDeep, get, has, omit } from 'lodash'
-import { is, toCamelCase, toSnakeCase } from '@/utils'
+import { get, has, omit } from "lodash";
+import { is, toCamelCase, toSnakeCase } from "@/utils";
 
+type ErrorBag = Record<string, string[]>;
+
+/**
+ * Form error bag: collect and query validation errors by field.
+ * Used by BaseService for API/form errors. Not the rule-based validator (see utils/validator/main).
+ */
 class Validator {
-  public successful: boolean
-  public processing: boolean
+  public successful: boolean;
+  public processing: boolean;
 
-  constructor(public errors: Record<string, any> = {}) {
-    this.processing = false
-    this.successful = false
+  constructor(public errors: ErrorBag = {}) {
+    this.processing = false;
+    this.successful = false;
   }
 
   add(field: string, message: string, forceUpdate?: boolean) {
-    if (this.missed(field)) this.errors[field] = []
-    if (!this.errors[field].includes(message))
-      this.errors[field].unshift(message)
+    if (this.missed(field)) this.errors[field] = [];
+    if (!this.errors[field]!.includes(message))
+      this.errors[field]!.unshift(message);
     if (forceUpdate) {
-      this.errors[field] = []
-      this.errors[field].push(message)
+      this.errors[field] = [message];
     }
   }
 
-  has(field: string | string[]) {
-    const fields = this.fields(field)
-    return is(Object.keys(this.errors), fields)
+  has(field: string | string[]): boolean {
+    const fields = this.fields(field);
+    return is(Object.keys(this.errors), fields);
   }
 
-  first(field: string | string[]): string | Record<string, any> | undefined {
+  first(
+    field: string | string[],
+  ): string | Record<string, string[]> | undefined {
     if (Array.isArray(field)) {
-      const fields = this.fields(field)
-      let fd = ''
+      const fields = this.fields(field);
+      let fd = "";
       for (const f of fields) {
         if (has(this.errors, f)) {
-          fd = f
-          break
+          fd = f;
+          break;
         }
       }
-      return this.first(fd)
+      return this.first(fd);
     } else {
-      const value = this.get(field)
-      if (Array.isArray(value)) return value[0]
-      return value
+      const value = this.get(field);
+      if (Array.isArray(value)) return value[0];
+      return value;
     }
   }
 
-  firstBy(obj: Record<string, any>, field?: string) {
-    let value: any
-    if (!field) {
-      const firstKey = Object.keys(obj)[0]
-      if (firstKey) {
-        value = obj[firstKey]
-      } else {
-        value = undefined // or handle empty object case differently
-      }
-    } else {
-      value = obj[field]
-    }
-    if (Array.isArray(value)) value = value[0]
-    return value
+  firstBy(obj: Record<string, string[]>, field?: string): string | undefined {
+    const value = field ? obj[field] : obj[Object.keys(obj)[0]!];
+    if (!value) return undefined;
+    return Array.isArray(value) ? value[0] : value;
   }
 
-  missed(field: string | string[]) {
-    return !this.has(field)
+  missed(field: string | string[]): boolean {
+    return !this.has(field);
   }
 
-  nullState(field: string | string[]) {
-    return this.has(field) ? this.missed(field) : null
+  nullState(field: string | string[]): boolean | null {
+    return this.has(field) ? this.missed(field) : null;
   }
 
-  any(field: string[] = [], returnObject?: boolean) {
-    const fields = this.fields(field)
+  any(field: string[] = [], returnObject?: boolean): boolean | ErrorBag {
+    const fields = this.fields(field);
     if (returnObject) {
-      const errors: Record<string, any> = {}
-      if (!fields.length) return {}
+      const errors: ErrorBag = {};
+      if (!fields.length) return {};
       for (const f of fields) {
-        const val = this.get(f)
-        if (!val.length) continue
-        errors[f] = val
+        const val = this.get(f);
+        if (!val.length) continue;
+        errors[f] = val;
       }
-      return errors
+      return errors;
     }
-    if (!fields.length) return Object.keys(this.errors).length > 0
-    const errors: Record<string, any> = {}
-    fields.forEach((key: string) => (errors[key] = this.get(key)))
-    return Object.keys(errors).length > 0
+    if (!fields.length) return Object.keys(this.errors).length > 0;
+    const errors: ErrorBag = {};
+    fields.forEach((key) => (errors[key] = this.get(key)));
+    return Object.keys(errors).length > 0;
   }
 
-  get(field: string): string | string[] {
-    return get(this.errors, field, [])
+  get(field: string): string[] {
+    return get(this.errors, field, []) as string[];
   }
 
-  all() {
-    return this.errors
+  all(): ErrorBag {
+    return this.errors;
   }
 
-  count() {
-    return Object.keys(this.errors).length
+  count(): number {
+    return Object.keys(this.errors).length;
   }
 
-  fill(errors: Record<string, any>) {
-    this.errors = errors
+  fill(errors: ErrorBag) {
+    this.errors = errors;
   }
 
   flush() {
-    this.fill({})
+    this.fill({});
   }
 
   clear(field?: string | string[]) {
-    if (!field) return this.flush()
-    const errors = omit(cloneDeep(this.errors), this.fields(field))
-    this.fill(errors)
+    if (!field) return this.flush();
+    const errors = omit(structuredClone(this.errors), this.fields(field));
+    this.fill(errors as ErrorBag);
   }
 
-  isValid() {
-    return !this.any()
+  isValid(): boolean {
+    return !this.any();
   }
 
-  onKeydown(event: any, prefix?: string) {
-    const { name } = event.target as HTMLInputElement
-    if (!name) return
-    const names = prefix ? [name, `${prefix}.${name}`] : [name]
-    this.clear(names)
+  onKeydown(event: KeyboardEvent, prefix?: string) {
+    const { name } = event.target as HTMLInputElement;
+    if (!name) return;
+    const names = prefix ? [name, `${prefix}.${name}`] : [name];
+    this.clear(names);
   }
 
   fields(field: string | string[]): string[] {
-    const fields: string[] = []
+    const fields: string[] = [];
     if (Array.isArray(field)) {
       for (const f of field) {
-        fields.push(toCamelCase(f), toSnakeCase(f))
+        fields.push(toCamelCase(f), toSnakeCase(f));
       }
     } else {
-      fields.push(toCamelCase(field), toSnakeCase(field))
+      fields.push(toCamelCase(field), toSnakeCase(field));
     }
-    return [...new Set(fields)].filter(Boolean)
+    return [...new Set(fields)].filter(Boolean);
   }
 }
 
-export type { Validator as ValidatorType }
+export type { Validator as ValidatorType };
 
-export default new Validator()
+export default new Validator();
