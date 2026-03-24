@@ -20,7 +20,7 @@ const widthClass = computed(() => maxWidthClass(props.maxWidth!))
 </script>
 
 <template>
-  <div :class="['mx-auto px-3 py-4 sm:px-4 sm:py-6 sm:gap-6 gap-4', widthClass, props.class]">
+  <div :class="['mx-auto px-3 py-4 sm:px-4 sm:py-6 sm:gap-6 gap-4 overflow-y-auto', widthClass, props.class]">
     <slot />
   </div>
 </template>

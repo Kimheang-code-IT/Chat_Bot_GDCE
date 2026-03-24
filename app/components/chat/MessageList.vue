@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { AgentResponse } from '~/types/agent'
 
+import type { ChatMessageAttachment } from '~/stores/chat-session'
+
 interface Message {
   id: string
   role: 'user' | 'assistant'
   message?: string
-  attachments?: { type: 'image'; url: string }[]
+  attachments?: ChatMessageAttachment[]
   isAgentResponse?: boolean
   response?: AgentResponse | null
   moduleId?: string | null

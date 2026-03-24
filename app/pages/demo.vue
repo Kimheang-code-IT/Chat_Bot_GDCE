@@ -9,13 +9,11 @@ const response = ref(staticResponse as AgentResponse)
 <template>
   <AppPageLayout>
     <AppPageSection accent>
-      <v-card-text class="p-4 sm:p-6">
-        <AppPageTitle
-          :title="t('agent.demoTitle') || 'Agent response (static demo)'"
-          use-moul
-        />
-        <AgentResponsePanel :response="response" />
-      </v-card-text>
+      <AppPageTitle
+        :title="t('agent.demoTitle') || 'Agent response (static demo)'"
+        use-moul
+      />
+      <AgentResponsePanel :response="response" />
     </AppPageSection>
   </AppPageLayout>
 </template>

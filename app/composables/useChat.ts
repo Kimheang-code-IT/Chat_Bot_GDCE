@@ -3,8 +3,8 @@ import type { AgentResponse } from "~/types/agent";
 import type { ChatMessageInSession } from "~/stores/chat-session";
 import { ModuleRegistry } from "~/utils/modules";
 
-const MAX_IMAGES_PER_MESSAGE = 2;
-const MAX_IMAGE_SIZE_BYTES = 500 * 1024; // 500KB
+const MAX_IMAGES_PER_MESSAGE = 10;
+
 
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -128,17 +128,20 @@ export function useChat(messagesEndRef?: Ref<HTMLDivElement | null>) {
     scrollToBottom();
   }
 
-  async function buildImageAttachments(
+  async function buildAttachments(
     files: File[] | undefined,
-  ): Promise<{ type: "image"; url: string }[]> {
+  ): Promise<{ type: "image" | "file"; url: string; name: string; mime: string }[]> {
     if (!files?.length) return [];
     const capped = files.slice(0, MAX_IMAGES_PER_MESSAGE);
-    const out: { type: "image"; url: string }[] = [];
+    const out: { type: "image" | "file"; url: string; name: string; mime: string }[] = [];
     for (const file of capped) {
-      if (file.size > MAX_IMAGE_SIZE_BYTES) continue;
       try {
         const url = await fileToDataUrl(file);
-        out.push({ type: "image", url });
+        if (file.type.startsWith('image/')) {
+          out.push({ type: "image", url, name: file.name, mime: file.type });
+        } else {
+          out.push({ type: "file", url, name: file.name, mime: file.type });
+        }
       } catch {
         // skip failed reads
       }
@@ -159,7 +162,7 @@ export function useChat(messagesEndRef?: Ref<HTMLDivElement | null>) {
       const session = sessionStore.createSession("New chat");
       navigateTo({ path: "/", query: { ...route.query, session: session.id } });
     }
-    const attachments = await buildImageAttachments(payload.images);
+    const attachments = await buildAttachments(payload.images);
     messages.value.push({
       id: crypto.randomUUID(),
       role: "user",

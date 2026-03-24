@@ -39,7 +39,7 @@ export default defineNuxtConfig({
   },
   components: [
     {
-      path: "~/components/auto",
+      path: "~/components",
     },
   ],
   // Order: Tailwind first (utilities + base), then Vuetify (components), then global. Use both in any page/component.

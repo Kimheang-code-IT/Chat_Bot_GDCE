@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <v-card
-    class="overflow-hidden rounded-2xl border border-slate-200/60 shadow-sm"
+    class="overflow-y-auto rounded-2xl border border-slate-200/60 shadow-sm"
     elevation="0"
     :class="$props.class"
   >

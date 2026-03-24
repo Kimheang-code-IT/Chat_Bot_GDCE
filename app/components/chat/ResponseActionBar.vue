@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BaseIconButton from "~/components/auto/App/BaseIconButton.vue";
+import BaseIconButton from "~/components/App/BaseIconButton.vue";
 import { computed, ref } from "vue";
 
 const liked = ref(false);

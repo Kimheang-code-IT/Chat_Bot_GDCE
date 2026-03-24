@@ -25,6 +25,18 @@ export default defineNuxtPlugin((app) => {
           colors: {
             ...themeColors,
           },
+          variables: {
+            'font-family': "'Khmer OS Siemreap', 'Khmer OS', sans-serif",
+            'font-weight': 700,
+          },
+        },
+      },
+    },
+    defaults: {
+      global: {
+        style: {
+          fontFamily: "'Khmer OS Siemreap', 'Khmer OS', sans-serif",
+          fontWeight: 700,
         },
       },
     },

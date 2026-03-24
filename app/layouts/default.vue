@@ -5,7 +5,7 @@
     <LayoutSidebar />
     <div class="flex min-h-0 min-w-0 flex-1 flex-col">
       <LayoutNavbar />
-      <main class="relative z-0 min-h-0 flex-1 overflow-auto overflow-x-hidden p-0">
+      <main class="relative z-0 min-h-0 flex-1 overflow-auto p-1 " role="main">
         <NuxtPage />
       </main>
     </div>

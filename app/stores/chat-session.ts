@@ -1,8 +1,10 @@
 import type { AgentResponse } from '../types/agent'
 
 export interface ChatMessageAttachment {
-  type: 'image'
-  url: string
+  type: 'image' | 'file';
+  url: string;
+  name: string;
+  mime: string;
 }
 
 export interface ChatMessageInSession {

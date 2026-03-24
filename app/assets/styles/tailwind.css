@@ -1,5 +1,7 @@
 /* app/assets/styles/tailwind.css - Tailwind v4 */
 @import 'tailwindcss';
+@import "tailwindcss/theme" layer(tailwind.theme);
+@import "tailwindcss/utilities" layer(tailwind.utilities);
 
 @theme {
   --color-primary: #1b5875;
@@ -48,39 +50,14 @@
   --color-trade-volume: var(--color-warning);
   --color-trade-balance: var(--color-error);
 
-  /* Khmer fonts – use with font-khmer-siemreap or font-khmer-muol */
+  /* Khmer font – use with font-khmer-siemreap */
   --font-khmer-siemreap: 'Khmer OS Siemreap', 'Khmer OS', sans-serif;
-  --font-khmer-muol: 'Khmer OS Muol', 'Khmer OS', sans-serif;
-
-  /* Google Font: Moul – use with font-moul */
-  --font-moul: "Moul", serif;
-  --font-Siemreap:"Siemreap",serif;
 }
 
-/*
- * Khmer font classes – use anywhere:
+/* Khmer font class – use anywhere:
  *   .base-font-sans   → Khmer OS Siemreap (body/headings)
- *   .base-font-sans2  → Khmer OS Muol Light + text-lg
- * Or Tailwind utilities: font-khmer-siemreap | font-khmer-muol
  */
 .base-font-sans {
   font-family: var(--font-khmer-siemreap);
-}
 
-.base-font-sans2 {
-  font-family: var(--font-khmer-muol);
-  @apply text-lg;
-}
-
-/* Google Font: Moul – use class .moul-regular or utility font-moul */
-.moul-regular {
-  font-family: var(--font-moul);
-  font-weight: 100;
-  font-style: normal;
-}
-
-.siemreap-regular {
-  font-family: var(--font-Siemreap), sans-serif;
-  font-weight: 400;
-  font-style: normal;
 }

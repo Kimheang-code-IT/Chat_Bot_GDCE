@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChatSession } from '../../../stores/chat-session'
+import type { ChatSession } from '../../stores/chat-session'
 
 interface SessionGroup {
   label: string
@@ -33,7 +33,8 @@ const emit = defineEmits<{
         @click.self="emit('close')"
       >
         <div
-          class="flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-md bg-white shadow-xl"
+          class="flex w-full max-w-md flex-col overflow-hidden rounded-md bg-white shadow-xl"
+          style="height: 500px;"
           @click.stop
         >
           <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-2">
@@ -53,36 +54,41 @@ const emit = defineEmits<{
               <v-icon icon="mdi-close" size="small" />
             </button>
           </div>
-          <div class="scrollbar-hide overflow-y-auto py-2">
+          <div class="overflow-y-auto py-2 bg-white">
             <button
               type="button"
-              class="flex w-full items-center gap-3 bg-gray-100 px-4 py-2.5 text-left text-sm text-gray-800 transition-colors hover:bg-gray-200"
+              class="flex w-full items-center gap-3 bg-white px-4 py-2.5 text-left text-sm text-gray-800 transition-colors hover:bg-gray-200"
               @click="emit('newChat')"
             >
               <v-icon icon="mdi-square-edit-outline" size="small" class="shrink-0 text-gray-600" />
               <span>New chat</span>
             </button>
             <template v-for="group in groups" :key="group.label">
-              <p class="px-4 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-gray-500">
+              <div class="px-4 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-gray-500 bg-white">
                 {{ group.label }}
-              </p>
-              <button
-                v-for="s in group.sessions"
-                :key="s.id"
-                type="button"
-                class="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-gray-800 transition-colors hover:bg-gray-100"
-                @click="emit('selectSession', s.id)"
-              >
-                <v-icon icon="mdi-message-outline" size="small" class="shrink-0 text-gray-500" />
-                <span class="truncate">{{ s.title }}</span>
-              </button>
+              </div>
+              <v-list density="compact" class="px-0 bg-white">
+                <v-list-item
+                  v-for="s in group.sessions"
+                  :key="s.id"
+                  @click="emit('selectSession', s.id)"
+                  class="px-4 py-2.5 text-gray-800 bg-white hover:bg-gray-100 cursor-pointer"
+                >
+                  <template #prepend>
+                    <v-icon icon="mdi-message-outline" size="small" class="text-gray-500" />
+                  </template>
+                  <v-list-item-title class="truncate">{{ s.title }}</v-list-item-title>
+                </v-list-item>
+              </v-list>
             </template>
-            <p
+            <div
               v-if="groups.length === 0 && totalSessions > 0"
-              class="px-4 py-3 text-sm text-gray-500"
+              class="flex flex-col items-center justify-center py-8 gap-2 text-center bg-white"
             >
-              No chats match your search.
-            </p>
+              <v-icon icon="mdi-magnify" size="32" class="text-gray-300 mb-1" />
+              <div class="text-base font-medium text-gray-500">No results found</div>
+              <div class="text-xs text-gray-400">Try a different search or start a new chat.</div>
+            </div>
           </div>
         </div>
       </div>
